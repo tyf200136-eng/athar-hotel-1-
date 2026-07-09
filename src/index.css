@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f7f1e6;
+  --color-bg-alt: #efe6d3;
+  --color-text: #3a3226;
+  --color-accent: #b5652c;
+  --color-accent-gold: #c9a876;
+  --color-muted: #8c7f68;
+
+  --font-display: "Amiri", "Noto Naskh Arabic", serif;
+  --font-body: "Tajawal", "Noto Sans Arabic", sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background: var(--color-bg);
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: transparent;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--color-accent-gold);
+    color: var(--color-bg);
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* the reused "metallic glass" card, per spec — do not fork this per section */
+  .metallic-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(201, 168, 118, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(58, 50, 38, 0.08);
+    overflow: hidden;
+    transition: all 300ms ease;
+  }
+
+  .metallic-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.4),
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .metallic-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201, 168, 118, 0.85);
+    box-shadow: 0 16px 44px rgba(58, 50, 38, 0.14);
+  }
+
+  .clay-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(181, 101, 44, 0.35),
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
