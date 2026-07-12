@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { rooms } from "../data/content";
 
 function nightsBetween(inDate: string, outDate: string) {
@@ -17,6 +17,15 @@ export default function Booking() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (rooms.some((r) => r.id === detail)) setRoomId(detail);
+    };
+    window.addEventListener("athar:selectRoom", handler);
+    return () => window.removeEventListener("athar:selectRoom", handler);
+  }, []);
 
   const room = rooms.find((r) => r.id === roomId)!;
   const nights = useMemo(

@@ -35,21 +35,21 @@ export const experiences = [
     title: "المائدة النجدية",
     description:
       "أطباق نجدية أصيلة تُقدّم على أواني فخارية، وسط أجواء هادئة تستحضر مجالس الدرعية القديمة.",
-    image: "https://picsum.photos/seed/athar-dining/1600/1200",
+    image: "/المائدة النجدية.png",
   },
   {
     id: "clay-spa",
     title: "الحمّام الطيني",
     description:
       "طقوس استرخاء تقليدية بالطين والزيوت العطرية، موروثة من عادات أهل نجد في العناية بالجسد.",
-    image: "https://picsum.photos/seed/athar-spa/1600/1200",
+    image: "/الحمّام الطيني.png",
   },
   {
     id: "stars",
     title: "مجلس النجوم",
     description:
       "أمسية بدوية تحت سماء الدرعية الصافية، يروي فيها راوٍ محلي حكايات النجوم والصحراء.",
-    image: "https://picsum.photos/seed/athar-stars/1600/1200",
+    image: "/مجلس النجوم.png",
   },
 ];
 
@@ -59,21 +59,21 @@ export const rooms = [
     name: "جناح الطين",
     description: "جدران طينية أصلية، مدفأة حجرية، تراس يطل على وادي حنيفة.",
     price: 3200,
-    image: "https://picsum.photos/seed/athar-room-clay/1600/1100",
+    image: "/جناح الطين.png",
   },
   {
     id: "palm-suite",
     name: "جناح النخيل",
     description: "يطل على بستان نخيل خاص، بمسبح صغير ملاصق للتراس.",
     price: 4800,
-    image: "https://picsum.photos/seed/athar-room-palm/1600/1100",
+    image: "/جناح النخيل.png",
   },
   {
     id: "athar-house",
     name: "بيت الأثر",
     description: "أكبر المساكن، معزول تمامًا داخل الحي القديم، بفناء داخلي خاص.",
     price: 6500,
-    image: "https://picsum.photos/seed/athar-room-house/1600/1100",
+    image: "/بيت الأثر.png",
   },
 ];
 

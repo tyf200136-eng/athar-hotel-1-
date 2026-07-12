@@ -4,21 +4,29 @@ import { galleryImages } from "../data/content";
 
 export default function Gallery() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || prefersReducedMotion()) return;
+    const first = itemsRef.current[0];
+    const firstOfSecondSet = itemsRef.current[galleryImages.length];
+    if (!track || !first || !firstOfSecondSet || prefersReducedMotion()) return;
 
-    const distance = track.scrollWidth / 2;
+    const distance = Math.abs(
+      firstOfSecondSet.getBoundingClientRect().left -
+        first.getBoundingClientRect().left
+    );
+
+    if (!distance || Number.isNaN(distance)) return;
 
     tweenRef.current = gsap.to(track, {
       x: `-=${distance}`,
-      duration: 40,
+      duration: 45,
       ease: "none",
       repeat: -1,
       modifiers: {
-        x: (x) => `${parseFloat(x) % distance}px`,
+        x: (x) => `${gsap.utils.wrap(-distance, 0, parseFloat(x))}px`,
       },
     });
 
@@ -44,7 +52,7 @@ export default function Gallery() {
       </div>
 
       <div
-        className="flex w-max gap-6 px-6"
+        className="flex w-max gap-6 px-6 md:gap-10 md:px-10"
         ref={trackRef}
         onMouseEnter={pause}
         onMouseLeave={resume}
@@ -52,21 +60,22 @@ export default function Gallery() {
         onTouchEnd={resume}
       >
         {doubled.map((img, i) => (
-          <figure
+          <div
             key={`${img.id}-${i}`}
-            className="metallic-card w-[280px] shrink-0 md:w-[360px]"
+            ref={(el) => {
+              itemsRef.current[i] = el;
+            }}
+            className="aspect-square w-[42vw] shrink-0 overflow-hidden rounded-2xl md:w-[20vw]"
           >
             <img
               src={img.src}
               alt={img.caption}
-              className="h-[340px] w-full object-cover sepia-[.15] saturate-[1.1] md:h-[420px]"
-              loading="lazy"
+              className="h-full w-full object-cover sepia-[.15] saturate-[1.1]"
+              loading="eager"
+              decoding="async"
               draggable={false}
             />
-            <figcaption className="relative px-5 py-4 text-sm text-muted">
-              {img.caption}
-            </figcaption>
-          </figure>
+          </div>
         ))}
       </div>
     </section>
